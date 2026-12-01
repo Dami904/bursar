@@ -123,12 +123,8 @@
           "name": "agents_job_id_jobs_id_fk",
           "tableFrom": "agents",
           "tableTo": "jobs",
-          "columnsFrom": [
-            "job_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["job_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -136,12 +132,8 @@
           "name": "agents_parent_agent_id_agents_id_fk",
           "tableFrom": "agents",
           "tableTo": "agents",
-          "columnsFrom": [
-            "parent_agent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["parent_agent_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -149,12 +141,8 @@
           "name": "agents_replaces_agent_id_agents_id_fk",
           "tableFrom": "agents",
           "tableTo": "agents",
-          "columnsFrom": [
-            "replaces_agent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["replaces_agent_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -162,12 +150,8 @@
           "name": "agents_replaced_by_agent_id_agents_id_fk",
           "tableFrom": "agents",
           "tableTo": "agents",
-          "columnsFrom": [
-            "replaced_by_agent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["replaced_by_agent_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -276,12 +260,8 @@
           "name": "alert_targets_owner_id_owners_id_fk",
           "tableFrom": "alert_targets",
           "tableTo": "owners",
-          "columnsFrom": [
-            "owner_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["owner_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -449,12 +429,8 @@
           "name": "alerts_owner_id_owners_id_fk",
           "tableFrom": "alerts",
           "tableTo": "owners",
-          "columnsFrom": [
-            "owner_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["owner_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -462,12 +438,8 @@
           "name": "alerts_job_id_jobs_id_fk",
           "tableFrom": "alerts",
           "tableTo": "jobs",
-          "columnsFrom": [
-            "job_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["job_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -568,12 +540,8 @@
           "name": "approvals_authorization_id_authorizations_id_fk",
           "tableFrom": "approvals",
           "tableTo": "authorizations",
-          "columnsFrom": [
-            "authorization_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["authorization_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -581,12 +549,8 @@
           "name": "approvals_approver_id_approvers_id_fk",
           "tableFrom": "approvals",
           "tableTo": "approvers",
-          "columnsFrom": [
-            "approver_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["approver_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -662,12 +626,8 @@
           "name": "approvers_owner_id_owners_id_fk",
           "tableFrom": "approvers",
           "tableTo": "owners",
-          "columnsFrom": [
-            "owner_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["owner_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -868,12 +828,8 @@
           "name": "audit_chain_job_id_jobs_id_fk",
           "tableFrom": "audit_chain",
           "tableTo": "jobs",
-          "columnsFrom": [
-            "job_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["job_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1140,12 +1096,8 @@
           "name": "authorizations_decision_id_decisions_id_fk",
           "tableFrom": "authorizations",
           "tableTo": "decisions",
-          "columnsFrom": [
-            "decision_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["decision_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1153,12 +1105,8 @@
           "name": "authorizations_job_id_jobs_id_fk",
           "tableFrom": "authorizations",
           "tableTo": "jobs",
-          "columnsFrom": [
-            "job_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["job_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1166,12 +1114,8 @@
           "name": "authorizations_agent_id_agents_id_fk",
           "tableFrom": "authorizations",
           "tableTo": "agents",
-          "columnsFrom": [
-            "agent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["agent_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1252,12 +1196,8 @@
           "name": "category_limits_job_id_jobs_id_fk",
           "tableFrom": "category_limits",
           "tableTo": "jobs",
-          "columnsFrom": [
-            "job_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["job_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1486,12 +1426,8 @@
           "name": "credentials_owner_id_owners_id_fk",
           "tableFrom": "credentials",
           "tableTo": "owners",
-          "columnsFrom": [
-            "owner_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["owner_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1499,12 +1435,8 @@
           "name": "credentials_job_id_jobs_id_fk",
           "tableFrom": "credentials",
           "tableTo": "jobs",
-          "columnsFrom": [
-            "job_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["job_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1512,12 +1444,8 @@
           "name": "credentials_agent_id_agents_id_fk",
           "tableFrom": "credentials",
           "tableTo": "agents",
-          "columnsFrom": [
-            "agent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["agent_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1525,12 +1453,8 @@
           "name": "credentials_approver_id_approvers_id_fk",
           "tableFrom": "credentials",
           "tableTo": "approvers",
-          "columnsFrom": [
-            "approver_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["approver_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1718,12 +1642,8 @@
           "name": "decisions_job_id_jobs_id_fk",
           "tableFrom": "decisions",
           "tableTo": "jobs",
-          "columnsFrom": [
-            "job_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["job_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1731,12 +1651,8 @@
           "name": "decisions_agent_id_agents_id_fk",
           "tableFrom": "decisions",
           "tableTo": "agents",
-          "columnsFrom": [
-            "agent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["agent_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1903,12 +1819,8 @@
           "name": "gateway_floats_job_id_jobs_id_fk",
           "tableFrom": "gateway_floats",
           "tableTo": "jobs",
-          "columnsFrom": [
-            "job_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["job_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2065,12 +1977,8 @@
           "name": "gateway_withdrawals_job_id_jobs_id_fk",
           "tableFrom": "gateway_withdrawals",
           "tableTo": "jobs",
-          "columnsFrom": [
-            "job_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["job_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2364,12 +2272,8 @@
           "name": "jobs_owner_id_owners_id_fk",
           "tableFrom": "jobs",
           "tableTo": "owners",
-          "columnsFrom": [
-            "owner_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["owner_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2586,12 +2490,8 @@
           "name": "operator_runs_job_id_jobs_id_fk",
           "tableFrom": "operator_runs",
           "tableTo": "jobs",
-          "columnsFrom": [
-            "job_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["job_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -2599,12 +2499,8 @@
           "name": "operator_runs_agent_id_agents_id_fk",
           "tableFrom": "operator_runs",
           "tableTo": "agents",
-          "columnsFrom": [
-            "agent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["agent_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2744,12 +2640,8 @@
           "name": "payees_job_id_jobs_id_fk",
           "tableFrom": "payees",
           "tableTo": "jobs",
-          "columnsFrom": [
-            "job_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["job_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2848,12 +2740,8 @@
           "name": "run_events_job_id_jobs_id_fk",
           "tableFrom": "run_events",
           "tableTo": "jobs",
-          "columnsFrom": [
-            "job_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["job_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2932,12 +2820,8 @@
           "name": "telegram_links_owner_id_owners_id_fk",
           "tableFrom": "telegram_links",
           "tableTo": "owners",
-          "columnsFrom": [
-            "owner_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["owner_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2953,36 +2837,22 @@
     "public.agent_status": {
       "name": "agent_status",
       "schema": "public",
-      "values": [
-        "ACTIVE",
-        "REVOKED"
-      ]
+      "values": ["ACTIVE", "REVOKED"]
     },
     "public.alert_target_kind": {
       "name": "alert_target_kind",
       "schema": "public",
-      "values": [
-        "WEBHOOK",
-        "TELEGRAM"
-      ]
+      "values": ["WEBHOOK", "TELEGRAM"]
     },
     "public.anchor_status": {
       "name": "anchor_status",
       "schema": "public",
-      "values": [
-        "SENT",
-        "CONFIRMED",
-        "FAILED"
-      ]
+      "values": ["SENT", "CONFIRMED", "FAILED"]
     },
     "public.approval_verdict": {
       "name": "approval_verdict",
       "schema": "public",
-      "values": [
-        "APPROVED",
-        "REJECTED",
-        "EXPIRED"
-      ]
+      "values": ["APPROVED", "REJECTED", "EXPIRED"]
     },
     "public.authorization_state": {
       "name": "authorization_state",
@@ -3002,78 +2872,42 @@
     "public.decision_kind": {
       "name": "decision_kind",
       "schema": "public",
-      "values": [
-        "PURCHASE",
-        "INVOICE"
-      ]
+      "values": ["PURCHASE", "INVOICE"]
     },
     "public.decision_result": {
       "name": "decision_result",
       "schema": "public",
-      "values": [
-        "ALLOWED",
-        "DENIED",
-        "NEEDS_APPROVAL"
-      ]
+      "values": ["ALLOWED", "DENIED", "NEEDS_APPROVAL"]
     },
     "public.gateway_float_state": {
       "name": "gateway_float_state",
       "schema": "public",
-      "values": [
-        "RELEASING",
-        "FUNDED",
-        "DEPOSITING",
-        "CREDITING",
-        "ACTIVE",
-        "FAILED"
-      ]
+      "values": ["RELEASING", "FUNDED", "DEPOSITING", "CREDITING", "ACTIVE", "FAILED"]
     },
     "public.gateway_withdrawal_state": {
       "name": "gateway_withdrawal_state",
       "schema": "public",
-      "values": [
-        "SUBMITTING",
-        "ATTESTED",
-        "DONE",
-        "FAILED"
-      ]
+      "values": ["SUBMITTING", "ATTESTED", "DONE", "FAILED"]
     },
     "public.job_status": {
       "name": "job_status",
       "schema": "public",
-      "values": [
-        "DRAFT",
-        "PENDING_CHAIN",
-        "ACTIVE",
-        "PAUSED",
-        "CLOSED"
-      ]
+      "values": ["DRAFT", "PENDING_CHAIN", "ACTIVE", "PAUSED", "CLOSED"]
     },
     "public.payee_kind": {
       "name": "payee_kind",
       "schema": "public",
-      "values": [
-        "X402_ORIGIN",
-        "ADDRESS",
-        "MARKETPLACE"
-      ]
+      "values": ["X402_ORIGIN", "ADDRESS", "MARKETPLACE"]
     },
     "public.payment_rail": {
       "name": "payment_rail",
       "schema": "public",
-      "values": [
-        "VAULT",
-        "GATEWAY"
-      ]
+      "values": ["VAULT", "GATEWAY"]
     },
     "public.credential_role": {
       "name": "credential_role",
       "schema": "public",
-      "values": [
-        "OWNER",
-        "APPROVER",
-        "AGENT"
-      ]
+      "values": ["OWNER", "APPROVER", "AGENT"]
     }
   },
   "schemas": {},

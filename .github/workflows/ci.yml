@@ -72,8 +72,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
-      # Worker tests run the real contracts on a local Anvil chain.
+      # Worker tests run the real contracts on a local Anvil chain. Foundry is pinned: Anvil 1.9
+      # changed how it mines transactions, and the worker tests stall on it. Raise it deliberately.
       - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.8.5
       - run: forge build
         working-directory: contracts
       - uses: pnpm/action-setup@v4
@@ -96,6 +99,8 @@ jobs:
         with:
           submodules: recursive
       - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.8.5
       - run: forge fmt --check
       - run: forge build --sizes
       - run: forge test -vvv
