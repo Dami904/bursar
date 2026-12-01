@@ -25,6 +25,11 @@ import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol
 ///      The operator is immutable on purpose: it keeps the trust model to one key that can only
 ///      release inside each owner's rules. A leaked operator key is contained by those rules and by
 ///      the owner's own `pause`; replacing it means deploying a new vault (see docs/LIMITATIONS.md).
+///
+///      Custody assumption: every job's USDC sits in this one address. If the USDC issuer blocks
+///      the vault's address, every transfer out of it fails (releases, `closeJob` and post-close
+///      refunds) and no function here can route around that; an owner who is blocked by the issuer
+///      likewise cannot close their job. This is an issuer-level risk the contract can't remove.
 contract JobVault is EIP712, ReentrancyGuard {
     using SafeERC20 for IERC20;
 
@@ -142,7 +147,8 @@ contract JobVault is EIP712, ReentrancyGuard {
     }
 
     constructor(IERC20 usdc_, address operator_) EIP712("Bursar JobVault", "1") {
-        if (address(usdc_) == address(0) || operator_ == address(0)) revert InvalidParams();
+        // A token address with no code would make every deposit and payout a silent no-op call.
+        if (address(usdc_).code.length == 0 || operator_ == address(0)) revert InvalidParams();
         usdc = usdc_;
         operator = operator_;
     }
@@ -156,7 +162,11 @@ contract JobVault is EIP712, ReentrancyGuard {
     function createJob(bytes32 jobId, JobParams calldata p) external {
         if (_jobs[jobId].status != Status.None) revert JobExists();
         _validate(p.budget, p.perTxCap, p.windowCap, p.window);
-        if (p.agentWallet == address(0) || p.expiry <= block.timestamp) revert InvalidParams();
+        // The vault itself is never a valid recipient: a release to it would turn the job's money
+        // into unattributed surplus instead of paying anyone.
+        if (p.agentWallet == address(0) || p.agentWallet == address(this) || p.expiry <= block.timestamp) {
+            revert InvalidParams();
+        }
         Job storage job = _jobs[jobId];
         job.owner = msg.sender;
         job.status = Status.Active;
@@ -221,7 +231,7 @@ contract JobVault is EIP712, ReentrancyGuard {
     }
 
     function setPayee(bytes32 jobId, address payee, bool allowed) external onlyOwner(jobId) {
-        if (payee == address(0)) revert InvalidParams();
+        if (payee == address(0) || payee == address(this)) revert InvalidParams();
         if (isPayee[jobId][payee] == allowed) return;
         isPayee[jobId][payee] = allowed;
         emit PayeeChanged(jobId, payee, allowed, ++_jobs[jobId].policyVersion);
@@ -322,6 +332,13 @@ contract JobVault is EIP712, ReentrancyGuard {
     ///      earlier window, and the vault doesn't record which: lowering the current window's total
     ///      by an old refund would let a later window spend past its cap. The cost is conservative
     ///      (a refunded payment still counts against its window until the window ends).
+    ///
+    ///      Trust assumption: the vault can tell that unaccounted USDC has arrived, not whose it is.
+    ///      The operator names the job and operation the returned money belongs to, so a compromised
+    ///      operator could credit another job's in-flight return to an operation it controls. It
+    ///      can't touch money that is already accounted to a job, only a return that has reached
+    ///      the vault and is waiting for its refund call. Binding a return to its sender on-chain
+    ///      would change how refunds are made and needs a new vault design.
     function refund(bytes32 jobId, bytes32 opId, uint128 amount) external nonReentrant onlyOperator {
         Job storage job = _jobs[jobId];
         uint128 released = releasedFor[jobId][opId];
